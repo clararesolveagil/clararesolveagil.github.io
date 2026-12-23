@@ -94,10 +94,13 @@ footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
   [9,'PONTOS','Previsão por vazão: “quando fica pronto?”','1ODdTQCGDQpq5Pp5hgASytY9jkKd3POCG',true],
   [10,'RITMO','Checklist de capacidade real da sprint','1uMb0h-D9zAW_KNeLEZ4PkH1uN2QFB0P2',false]
  ];
+ const eps2=[
+  [11,'AVISO','Modelo de comunicado de mudança','1B-hy4BDt3ppG7xMnoWDOnZNd9MMb_F58',false]
+ ];
  const preview=location.hash==='#previa'; // #previa mostra também os episódios que ainda não foram ao ar
  const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const card=([n,w,t,id])=>`<a class="ep" href="${D}${id}/view"><span class="n">${n}</span><span><span class="w">${esc(w)}</span><br><span class="t">${esc(t)}</span></span><span class="go">PDF ›</span></a>`;
- const seasons=[{t:1,eps}]; // nova temporada: {t:2,eps:[...]}
+ const seasons=[{t:1,eps},{t:2,eps:eps2}];
  const vis=seasons.map(s=>({t:s.t,eps:s.eps.filter(e=>e[4]||preview)})).filter(s=>s.eps.length).sort((a,b)=>b.t-a.t);
  const box=document.getElementById('mats');
  if(!vis.length){box.innerHTML='<div class="empty">O primeiro episódio sai em breve.</div>';}
